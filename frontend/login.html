@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login page</title>
+    <link rel="stylesheet" href="demo.css">
+    <style>
+        .maine {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 80vh;
+            flex-direction: column;
+            background-color: rgb(19, 22, 21);
+            color: white;
+            .field{
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo-container">
+            <img src="C:\Users\shiva\Downloads\BRAIN-removebg-preview.png" alt="LOGO">
+            <p style="color: white; font-size: 24px;">MindMize</p>
+        </div>
+        <div class="links">
+            <a href="contect.html"><img src="C:\Users\shiva\Downloads\phone-removebg-preview.png"> contect No</a>
+            <a href="signup.html">SignUp</a>
+            <!-- <a href="#">Login</a> -->
+        </div>
+    </div>
+
+    <!-- <div>
+         <label style="display:block;margin-bottom: 20px;">ENTER YOUR NAME : </label>
+        <input type="text" placeholder="enter your name"><br>
+    </div>
+    <div>
+        <label style="display:block;margin-top: 20px;">ENTER YOUR PASSWARD : </label>
+        <input type="text" placeholder="enter your passward">
+
+    </div> -->
+    <div class="maine">
+    <div class="field">
+        <label>ENTER YOUR NAME :</label>
+        <input type="text" id="loginName" placeholder="Enter your Name">
+    </div>
+
+    <div class="field">
+        <label>ENTER YOUR PASSWORD :</label>
+        <input type="password" id="loginPassword" placeholder="Enter your Passward">
+    </div>
+    <button id="loginBtn">SUBMIT</button>
+    </div>
+    </body>
+    <script src="demo.js"></script>
+    <!-- <script src="server.js"></script> -->
+<!-- 
+</body> -->
+
+</html>

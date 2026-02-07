@@ -1,0 +1,303 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            background-color: rgb(3, 3, 3);
+            padding: 20px;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            color: white;
+            justify-content: flex-end;
+            flex-direction: column;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .name {
+            font-size: 200px;
+            height: 100px;
+            color: white;
+        }
+
+        .logo2 {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            font-weight: bold;
+            color: white;
+            align-items: center;
+        }
+
+        textarea {
+            width: 70%;
+            height: 50px;
+            border-radius: 8px;
+            background-color: darkgrey;
+            border: none;
+            color: rgb(11, 11, 11);
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background-color: #464141;
+            align-items: center;
+            width: 100%;
+            border-top: 1px solid #333;
+            justify-content: center;
+        }
+
+        .chat-input i {
+            font-size: 22px;
+            margin-left: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: rgb(25, 24, 24);
+        }
+
+        .chat-input i:hover {
+            color: #f8fafb;
+        }
+
+        #chatBox {
+            overflow-y: auto;
+            height: 400px;
+            margin-bottom: 10px;
+        }
+
+        .user-message {
+            text-align: right;
+            color: blue;
+        }
+
+        .bot-message {
+            text-align: left;
+            color: green;
+        }
+
+
+
+        .fade-in {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.35s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* User message animation */
+.user.fade-in {
+    transform: translateX(40px);
+}
+
+.user.fade-in.show {
+    transform: translateX(0);
+}
+
+/* Bot message animation */
+.bot.fade-in {
+    transform: translateX(-40px);
+}
+
+.bot.fade-in.show {
+    transform: translateX(0);
+}
+
+    </style>
+</head>
+
+<body>
+    <div class="logo2">
+        <img class="logo" src="C:\\Users\\shiva\\Downloads\\BRAIN-removebg-preview.png" alt="Logo">
+        <span>MindMate</span>
+    </div>
+
+    <div id="chatBox"></div>
+
+    <div class="chat-input">
+        <textarea id="chatInput" placeholder="How can I help you..."></textarea>
+        <i class="fas fa-paper-plane" id="sendBtn"></i>
+        <i class="fas fa-microphone" onclick="startVoiceInput()"></i>
+        <i class="fas fa-upload" id="uploadBtn"></i>
+        <input type="file" id="fileInput" style="display:none;">
+    </div>
+    <script src="demo2.js"></script>
+</body>
+
+</html> -->
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MindMate Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #030303;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Header */
+        .logo2 {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+            z-index: 10;
+        }
+
+        .logo {
+            width: 50px;
+            margin-right: 10px;
+        }
+
+        /* Chat box */
+        #chatBox {
+            flex: 1;
+            margin-top: 80px;
+            padding: 10px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Message base */
+        .message {
+            max-width: 50%;
+            padding: 12px 16px;
+            margin: 8px;
+            border-radius: 14px;
+            font-size: 20px;
+            line-height: 2;
+            word-wrap: break-word;
+        }
+
+        /* User message */
+        .user {
+            background: linear-gradient(135deg, #e3e5ea, #adb9e0);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        /* Bot message */
+        .bot {
+            background: #1f2933;
+            color: #d1d5db;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        /* Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.35s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .user.fade-in {
+            transform: translateX(40px);
+        }
+
+        .bot.fade-in {
+            transform: translateX(-40px);
+        }
+
+        /* Input area */
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            background: #464141;
+            align-items: center;
+        }
+
+        textarea {
+            flex: 1;
+            height: 45px;
+            border-radius: 8px;
+            background: darkgrey;
+            border: none;
+            padding: 10px;
+            font-size: 15px;
+            resize: none;
+            outline: none;
+        }
+
+        .chat-input i {
+            font-size: 22px;
+            margin-left: 10px;
+            cursor: pointer;
+            color: #111;
+            transition: 0.3s;
+        }
+
+        .chat-input i:hover {
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="logo2">
+        <!-- Put image in project folder (example: assets/brain.png) -->
+        <img src="C:\\Users\\shiva\\Downloads\\BRAIN-removebg-preview.png" class="logo" alt="MindMate">
+        <span>MindMate</span>
+    </div>
+
+    <!-- Chat messages -->
+    <div id="chatBox"></div>
+
+    <!-- Input -->
+    <div class="chat-input">
+        <textarea id="chatInput" placeholder="How can I help you..."></textarea>
+        <i class="fas fa-paper-plane" id="sendBtn"></i>
+        <i class="fas fa-microphone"></i>
+    </div>
+
+    <script src="demo.js"></script>
+</body>
+</html>
